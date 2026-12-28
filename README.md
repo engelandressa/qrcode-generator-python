@@ -1,5 +1,9 @@
 # QR Code Generator (Python)
 
+![App preview](docs/preview.png)
+
+**Live demo:** _paste your Vercel link here_
+
 This repository contains a collection of Python scripts for generating various types of QR codes. It includes both simple command-line tools and more advanced graphical user interfaces (GUIs) built with Tkinter.
 
 ## Features
@@ -8,6 +12,23 @@ This repository contains a collection of Python scripts for generating various t
 *   **Interface Options**: Choose between a minimal command-line script or two different GUI applications.
 *   **Easy to Use**: Simple and straightforward scripts that are easy to run.
 *   **Image Output**: Saves the generated QR code as a `.png` file.
+
+## Web App
+
+A Flask version ready for Vercel.
+
+```bash
+pip install -r requirements.txt
+python app.py   # http://127.0.0.1:5000
+```
+
+```
+├── app.py                # Flask routes
+├── qr_core.py            # QR Code logic
+├── templates/index.html  # home page
+├── exemplos/             # terminal and Tkinter scripts
+└── requirements.txt
+```
 
 ## Scripts Overview
 
@@ -51,12 +72,12 @@ This version provides the most functionality.
 
 1.  Run the script from your terminal:
     ```bash
-    python qrcode-generator-python.py
+    python exemplos/qrcode-generator-python.py
     ```
 2.  In the application window, select the type of QR code you want to create from the dropdown menu.
 3.  Enter the required information (e.g., link, Wi-Fi name and password).
 4.  Click the "Gerar QR Code" button.
-5.  The QR code will be saved as `meu_qrcode.png` in the project directory.
+5.  The QR code will be saved as `meu_qrcode.png` in the current directory.
 
 ### Simple GUI Version (Link only)
 
@@ -64,7 +85,7 @@ Use this for quickly creating a QR code from a URL.
 
 1.  Run the script:
     ```bash
-    python qrcode-generator-link-python.py
+    python exemplos/qrcode-generator-link-python.py
     ```
 2.  Enter the link into the input field.
 3.  Click the "Gerar QR Code" button.
@@ -76,7 +97,7 @@ The simplest way to generate a QR code from a URL.
 
 1.  Run the script:
     ```bash
-    python qrcode-generator-link-simple.py
+    python exemplos/qrcode-generator-link-simple.py
     ```
 2.  When prompted in the terminal, paste your URL and press Enter.
 3.  The QR code will be saved as `qrcode.png`.
