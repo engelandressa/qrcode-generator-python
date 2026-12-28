@@ -2,7 +2,7 @@
 
 ![App preview](docs/preview.png)
 
-**Live demo:** _paste your Vercel link here_
+**Live demo:** https://qrcode-generator-python.vercel.app/
 
 This repository contains a collection of Python scripts for generating various types of QR codes. It includes both simple command-line tools and more advanced graphical user interfaces (GUIs) built with Tkinter.
 
