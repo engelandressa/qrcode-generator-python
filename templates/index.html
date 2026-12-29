@@ -164,11 +164,10 @@
 
       <form method="post">
         <label for="tipo">QR Code type</label>
-        <select id="tipo" name="tipo">
-          {% for t in tipos %}
-          <option {% if t="" ="tipo" %}selected{% endif %}>{{ t }}</option>
-          {% endfor %}
-        </select>
+        <!-- prettier-ignore -->
+          <select id="tipo" name="tipo">
+            {% for t in tipos %}<option {% if t == tipo %}selected{% endif %}>{{ t }}</option>{% endfor %}
+          </select>
 
         <label for="conteudo" id="label">Enter the link:</label>
         <input
