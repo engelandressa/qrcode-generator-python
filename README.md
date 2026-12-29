@@ -1,6 +1,8 @@
 # QR Code Generator (Python)
 
-![App preview](docs/preview.png)
+<p align="center">
+  <img src="docs/preview.png" alt="App preview" height="300">
+</p>
 
 **Live demo:** https://qrcode-generator-python.vercel.app/
 
