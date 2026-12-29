@@ -1,6 +1,6 @@
 # QR Code Generator (Python)
 
-<p align="center">
+<p>
   <img src="docs/preview.png" alt="App preview" height="300">
 </p>
 
