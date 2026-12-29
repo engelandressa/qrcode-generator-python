@@ -4,7 +4,7 @@ from flask import Flask, render_template, request
 
 from qr_core import TIPOS, gerar_png, montar_dados
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 
 
 @app.route("/", methods=["GET", "POST"])
