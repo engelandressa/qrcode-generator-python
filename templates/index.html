@@ -4,6 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>QR Code Generator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
       * {
         box-sizing: border-box;
@@ -112,6 +116,45 @@
       footer a:hover {
         text-decoration: underline;
       }
+
+      body {
+        font-family: "JetBrains Mono", monospace;
+        color: #4a4a4a;
+        background:
+          radial-gradient(circle at 50% 0%, #a3dcea 0%, transparent 35%),
+          radial-gradient(circle at 90% 8%, #d0ebdc 0%, transparent 35%),
+          radial-gradient(circle at 25% 48%, #fbd4e4 0%, transparent 45%),
+          radial-gradient(circle at 90% 42%, #b4b9e0 0%, transparent 45%),
+          radial-gradient(circle at 8% 95%, #c9e9da 0%, transparent 40%),
+          #d8e2f3;
+      }
+      main {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(12px);
+      }
+      h1 {
+        font-size: 1.4rem;
+      }
+      .sub,
+      footer {
+        color: #555;
+      }
+      input,
+      select {
+        border-color: #fff;
+        background: rgba(255, 255, 255, 0.75);
+      }
+      .botao {
+        background: #5a5a5a;
+        border-radius: 999px;
+      }
+      :focus-visible {
+        outline-color: #8f86c9;
+      }
+      footer a {
+        color: #4a4a4a;
+      }
     </style>
   </head>
   <body>
@@ -121,9 +164,11 @@
 
       <form method="post">
         <label for="tipo">QR Code type</label>
-          <select id="tipo" name="tipo">
-            {% for t in tipos %}<option {% if t == tipo %}selected{% endif %}>{{ t }}</option>{% endfor %}
-          </select>
+        <select id="tipo" name="tipo">
+          {% for t in tipos %}
+          <option {% if t="" ="tipo" %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
 
         <label for="conteudo" id="label">Enter the link:</label>
         <input
