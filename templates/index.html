@@ -1,74 +1,197 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QR Code Generator</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px;
-           background: #f3f1ff; color: #1f1b3a; font-family: system-ui, sans-serif; }
-    main { width: 100%; max-width: 420px; background: #fff; padding: 32px; border-radius: 20px;
-           box-shadow: 0 16px 40px rgba(70, 50, 160, .12); }
-    h1 { margin: 0 0 4px; font-size: 1.6rem; text-align: center; }
-    .sub { margin: 0 0 24px; text-align: center; color: #6b6785; }
-    label { display: block; margin: 16px 0 6px; font-weight: 600; font-size: .9rem; }
-    input, select, .botao { width: 100%; padding: 12px; border-radius: 10px; font: inherit; }
-    input, select { border: 1px solid #d8d5ea; background: #fff; }
-    :focus-visible { outline: 3px solid #a99cff; outline-offset: 2px; }
-    .botao { display: block; margin-top: 24px; border: 0; background: #5b45d9; color: #fff;
-             font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
-    .erro { margin-top: 16px; color: #b42318; text-align: center; }
-    .resultado { margin-top: 24px; text-align: center; }
-    .resultado img { width: 220px; max-width: 100%; border: 1px solid #eceaf6; border-radius: 12px; }
-    [hidden] { display: none; }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>QR Code Generator</h1>
-    <p class="sub">Link, text, phone, email or Wi-Fi</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Code Generator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background: #f3f1ff;
+        color: #1f1b3a;
+        font-family: system-ui, sans-serif;
+      }
+      main {
+        width: 100%;
+        max-width: 420px;
+        background: #fff;
+        padding: 32px;
+        border-radius: 20px;
+        box-shadow: 0 16px 40px rgba(70, 50, 160, 0.12);
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 1.6rem;
+        text-align: center;
+      }
+      .sub {
+        margin: 0 0 24px;
+        text-align: center;
+        color: #6b6785;
+      }
+      label {
+        display: block;
+        margin: 16px 0 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+      input,
+      select,
+      .botao {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        font: inherit;
+      }
+      input,
+      select {
+        border: 1px solid #d8d5ea;
+        background: #fff;
+      }
+      :focus-visible {
+        outline: 3px solid #a99cff;
+        outline-offset: 2px;
+      }
+      .botao {
+        display: block;
+        margin-top: 24px;
+        border: 0;
+        background: #5b45d9;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .erro {
+        margin-top: 16px;
+        color: #b42318;
+        text-align: center;
+      }
+      .resultado {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .resultado img {
+        width: 220px;
+        max-width: 100%;
+        border: 1px solid #eceaf6;
+        border-radius: 12px;
+      }
+      [hidden] {
+        display: none;
+      }
 
-    <form method="post">
-      <label for="tipo">QR Code type</label>
-      <select id="tipo" name="tipo">
-        {% for t in tipos %}<option {% if t == tipo %}selected{% endif %}>{{ t }}</option>{% endfor %}
-      </select>
+      body {
+        grid-template-columns: minmax(0, 420px);
+        justify-content: center;
+        align-content: center;
+        gap: 24px;
+      }
+      footer {
+        text-align: center;
+        font-size: 0.9rem;
+        color: #6b6785;
+      }
+      footer p {
+        margin: 0 0 8px;
+      }
+      footer a {
+        margin: 0 8px;
+        color: #5b45d9;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>QR Code Generator</h1>
+      <p class="sub">Link, text, phone, email or Wi-Fi</p>
 
-      <label for="conteudo" id="label">Enter the link:</label>
-      <input id="conteudo" name="conteudo" value="{{ conteudo }}" maxlength="1000" required>
+      <form method="post">
+        <label for="tipo">QR Code type</label>
+        <select id="tipo" name="tipo">
+          {% for t in tipos %}
+          <option {% if t="" ="tipo" %}selected{% endif %}>{{ t }}</option>
+          {% endfor %}
+        </select>
 
-      <div id="password-field" hidden>
-        <label for="password">Wi-Fi password:</label>
-        <input id="password" name="senha" type="password" maxlength="100">
+        <label for="conteudo" id="label">Enter the link:</label>
+        <input
+          id="conteudo"
+          name="conteudo"
+          value="{{ conteudo }}"
+          maxlength="1000"
+          required
+        />
+
+        <div id="password-field" hidden>
+          <label for="password">Wi-Fi password:</label>
+          <input id="password" name="senha" type="password" maxlength="100" />
+        </div>
+
+        <button class="botao">Generate QR Code</button>
+      </form>
+
+      {% if erro %}
+      <p class="erro" role="alert">{{ erro }}</p>
+      {% endif %} {% if imagem %}
+      <div class="resultado">
+        <img src="data:image/png;base64,{{ imagem }}" alt="Generated QR Code" />
+        <a
+          class="botao"
+          href="data:image/png;base64,{{ imagem }}"
+          download="my_qrcode.png"
+          >Download PNG</a
+        >
       </div>
+      {% endif %}
+    </main>
 
-      <button class="botao">Generate QR Code</button>
-    </form>
+    <footer>
+      <p>Developed by Andressa Engel</p>
+      <a
+        href="https://www.linkedin.com/in/andressa-engel/"
+        target="_blank"
+        rel="noopener"
+        >LinkedIn</a
+      >
+      <a href="https://github.com/engelandressa" target="_blank" rel="noopener"
+        >GitHub</a
+      >
+      <a href="https://andressaengel.com/" target="_blank" rel="noopener"
+        >Website</a
+      >
+    </footer>
 
-    {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
-    {% if imagem %}
-    <div class="resultado">
-      <img src="data:image/png;base64,{{ imagem }}" alt="Generated QR Code">
-      <a class="botao" href="data:image/png;base64,{{ imagem }}" download="my_qrcode.png">Download PNG</a>
-    </div>
-    {% endif %}
-  </main>
-
-  <script>
-    const labels = {
-      "Link": "Enter the link:", "Text": "Enter your text:", "Phone": "Phone number:",
-      "Email": "Email address:", "Wi-Fi": "Wi-Fi network name:"
-    };
-    const tipo = document.getElementById("tipo");
-    function updateFields() {
-      const wifi = tipo.value === "Wi-Fi";
-      document.getElementById("label").textContent = labels[tipo.value];
-      document.getElementById("password-field").hidden = !wifi;
-      document.getElementById("password").required = wifi;
-    }
-    tipo.addEventListener("change", updateFields);
-    updateFields();
-  </script>
-</body>
+    <script>
+      const labels = {
+        Link: "Enter the link:",
+        Text: "Enter your text:",
+        Phone: "Phone number:",
+        Email: "Email address:",
+        "Wi-Fi": "Wi-Fi network name:",
+      };
+      const tipo = document.getElementById("tipo");
+      function updateFields() {
+        const wifi = tipo.value === "Wi-Fi";
+        document.getElementById("label").textContent = labels[tipo.value];
+        document.getElementById("password-field").hidden = !wifi;
+        document.getElementById("password").required = wifi;
+      }
+      tipo.addEventListener("change", updateFields);
+      updateFields();
+    </script>
+  </body>
 </html>
