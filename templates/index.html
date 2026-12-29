@@ -121,11 +121,9 @@
 
       <form method="post">
         <label for="tipo">QR Code type</label>
-        <select id="tipo" name="tipo">
-          {% for t in tipos %}
-          <option {% if t="" ="tipo" %}selected{% endif %}>{{ t }}</option>
-          {% endfor %}
-        </select>
+          <select id="tipo" name="tipo">
+            {% for t in tipos %}<option {% if t == tipo %}selected{% endif %}>{{ t }}</option>{% endfor %}
+          </select>
 
         <label for="conteudo" id="label">Enter the link:</label>
         <input
@@ -140,7 +138,6 @@
           <label for="password">Wi-Fi password:</label>
           <input id="password" name="senha" type="password" maxlength="100" />
         </div>
-
         <button class="botao">Generate QR Code</button>
       </form>
 
